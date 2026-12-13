@@ -17,6 +17,7 @@ _RECUSA = re.compile(
     r"|não há,? nos documentos fornecidos,? resposta)",
     re.IGNORECASE,
 )
+_CITACAO = re.compile(r"\[\d+\]")
 # Citação ou ressalva na primeira frase: resposta parcial, não recusa.
 _PARCIAL = re.compile(r"\[\d|especificamente|diretamente|de forma (direta|expressa)", re.IGNORECASE)
 _FIM_FRASE = re.compile(r"\n|(?<=[.!?])\s+(?=[A-ZÀ-Ú*-])")
@@ -38,5 +39,9 @@ def e_recusa(resposta: str) -> bool:
 
 
 def pede_dados(resposta: str) -> bool:
-    """Resposta que pede ao usuário os dados que faltam em vez de responder."""
-    return bool(_DADOS.search(resposta))
+    """Resposta que só pede ao usuário os dados que faltam, sem responder.
+
+    Com citação [n], a resposta já trouxe a regra das fontes e o pedido é uma ressalva no fim:
+    descartá-la troca uma resposta certa por um pedido (5/183 falsos positivos em 07/12/2026).
+    """
+    return bool(_DADOS.search(resposta)) and not _CITACAO.search(resposta)
