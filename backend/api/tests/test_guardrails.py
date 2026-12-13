@@ -65,3 +65,11 @@ def test_pedido_de_dados():
         "A resposta depende do regime, que você não informou. Por favor, forneça esses dados."
     )
     assert not pede_dados("O limite do MEI é de R$ 81 mil por ano.")
+
+
+def test_resposta_com_citacao_e_ressalva_nao_e_pedido_de_dados():
+    # ob02_ecf_extincao, 07/12/2026: respondeu com fonte e só no fim citou o dado que faltava.
+    assert not pede_dados(
+        "A entrega é até o último dia útil de julho [1]. Você não informou o ano, "
+        "mas o prazo vale para qualquer ano-calendário."
+    )
