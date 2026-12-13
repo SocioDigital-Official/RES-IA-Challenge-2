@@ -4,8 +4,13 @@ import re
 
 from app.sparse import tokens
 
-# Pergunta sobre a própria empresa ("minha empresa", "meu negócio", "minha ME").
-_PROPRIA = re.compile(r"\b(minha|meu)\s+(empresa|neg[óo]cio|me|epp|mei|microempresa)\b", re.I)
+# Pergunta sobre a própria empresa ("minha empresa", "meu negócio", "minha ME") ou que declara o
+# regime atual em 1ª pessoa ("estou no lucro presumido").
+_PROPRIA = re.compile(
+    r"\b(minha|meu)\s+(empresa|neg[óo]cio|me|epp|mei|microempresa)\b"
+    r"|\b(estou|estamos)\s+n[oa]\s+lucro\s+(presumido|real|arbitrado)\b",
+    re.I,
+)
 _SIMPLES = re.compile(r"\bsimples\b", re.I)
 _ELEGIBILIDADE = re.compile(r"\b(entrar|optar|enquadr\w*|pode|posso|consigo|participar)\b", re.I)
 _ANEXO = re.compile(r"\b(qual|que)\s+anexo\b|\bfator\s+r\b", re.I)
