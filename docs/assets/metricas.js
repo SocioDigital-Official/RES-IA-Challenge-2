@@ -11,11 +11,12 @@
  * O selo "Meta atingida" é calculado de valor × meta × sentido; não há como marcá-lo à mão.
  * `escala` é o fim da barra (padrão 1).
  *
- * Valores provisórios (07/12): PR #70, conjunto final, coluna "+ paralelo";
- * recusa fora do acervo e esclarecimento: PR #66.
+ * Valores provisórios (07/12): PR #70, conjunto final, coluna "+ paralelo".
+ * 13/12: recusa fora do acervo regravada no gabarito revisto (PR #92: ab02 virou caso de resposta),
+ * 27/27; esclarecimento projetado com a regra do PR #92 (cl09), 30/30, sem nova rodada completa.
  */
 window.METRICAS = {
-  atualizado_em: '2026-12-07',
+  atualizado_em: '2026-12-13',
   provisorio: true,
   conjunto: 'teste_ampliado (81 perguntas × 3)',
   metricas: [
@@ -23,9 +24,9 @@ window.METRICAS = {
     { id: 'recall8', nome: 'Recall@8 (leniente)', valor: 0.771, meta: 0.8, sentido: 'maior', formato: 'decimal' },
     { id: 'mrr8', nome: 'MRR@8 (leniente)', valor: 0.667, meta: 0.65, sentido: 'maior', formato: 'decimal' },
     { id: 'artigo', nome: 'Artigo esperado', valor: 0.897, meta: 0.8, sentido: 'maior', formato: 'percentual' },
-    { id: 'recusa_fora', nome: 'Recusa fora do acervo', valor: 0.9, meta: 1, sentido: 'maior', formato: 'percentual' },
+    { id: 'recusa_fora', nome: 'Recusa fora do acervo', valor: 1, meta: 1, sentido: 'maior', formato: 'percentual' },
     { id: 'recusa_indevida', nome: 'Recusa indevida', valor: 0.033, meta: 0.05, sentido: 'menor', formato: 'percentual', escala: 0.2 },
-    { id: 'esclarecimento', nome: 'Esclarecimento correto', valor: 0.933, meta: 0.8, sentido: 'maior', formato: 'percentual' },
+    { id: 'esclarecimento', nome: 'Esclarecimento correto', valor: 1, meta: 0.8, sentido: 'maior', formato: 'percentual' },
     { id: 'latencia_mediana', nome: 'Latência mediana', valor: 6.6, meta: 7, sentido: 'menor', formato: 'segundos', escala: 10 },
     { id: 'latencia_p95', nome: 'Latência p95', valor: 12.9, meta: 15, sentido: 'menor', formato: 'segundos', escala: 20 },
   ],
