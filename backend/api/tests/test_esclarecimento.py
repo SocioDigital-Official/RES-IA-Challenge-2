@@ -120,4 +120,6 @@ def test_texto_pedido_lista_os_dados():
 def test_regime_em_primeira_pessoa_conta_como_caso_proprio():
     # cl09_presumido_para_simples: sem "minha empresa", mas o usuário declara o próprio regime.
     assert pedir_esclarecimento("Estou no lucro presumido. Posso migrar para o Simples Nacional?")
-    assert not pedir_esclarecimento("Quem está no lucro presumido pode optar pelo Simples Nacional?")
+    assert not pedir_esclarecimento(
+        "Quem está no lucro presumido pode optar pelo Simples Nacional?"
+    )
