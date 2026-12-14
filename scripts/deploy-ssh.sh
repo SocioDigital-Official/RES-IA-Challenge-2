@@ -40,10 +40,23 @@ trap 'rm -rf -- "$ssh_dir"' EXIT
 remoto=$(printf 'set -euo pipefail; cd %q; git fetch -q --prune origin; git checkout -q main; git pull -q --ff-only origin main; echo "Clone na VM em $(git rev-parse --short HEAD)"; IMAGE_TAG=%q EXPECTED_SHA=%q REGISTRY=%q bash scripts/deploy-remoto.sh' \
     "$dir" "$IMAGE_TAG" "${EXPECTED_SHA:-}" "${REGISTRY:-}")
 
-ssh -i "$ssh_dir/chave" \
-    -o UserKnownHostsFile="$ssh_dir/known_hosts" -o StrictHostKeyChecking=yes \
-    -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=30 \
-    "$DEPLOY_USER@$DEPLOY_HOST" "bash -c $(printf %q "$remoto")"
+ssh_vm=(ssh -i "$ssh_dir/chave"
+    -o UserKnownHostsFile="$ssh_dir/known_hosts" -o StrictHostKeyChecking=yes
+    -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=30
+    "$DEPLOY_USER@$DEPLOY_HOST")
+
+# A VM às vezes não responde por alguns minutos (reinício, rede). Só a conexão é repetida: o
+# deploy em si roda uma vez, para não repetir backup e subida pela metade.
+tentativas=${DEPLOY_SSH_TENTATIVAS:-6}
+espera=${DEPLOY_SSH_ESPERA:-30}
+for ((i = 1; ; i++)); do
+    "${ssh_vm[@]}" true && break
+    ((i < tentativas)) || erro "A VM não aceitou SSH em $tentativas tentativas. Confira se ela está ligada e se a chave de deploy continua autorizada (erro do ssh acima) e rode o deploy de novo."
+    aviso "SSH na VM falhou (tentativa $i de $tentativas). Nova tentativa em ${espera}s."
+    sleep "$espera"
+done
+
+"${ssh_vm[@]}" "bash -c $(printf %q "$remoto")"
 
 {
     # O resumo de um repositório público é público: o endereço do servidor (secret) não entra nele.
