@@ -68,5 +68,5 @@
   * [Protótipo Interativo da Interface](entrega/prototipo.html ':ignore')
 
 * **Links Úteis**
-  * [Repositório GitHub](https://github.com/SocioDigital-Official/RES-IA-Challenge-2)
-  * [GitHub Pages](https://sociodigital-official.github.io/RES-IA-Challenge-2/)
+  * [Repositório GitHub](https://github.com/SocioDigital-Official/SocioDigital)
+  * [GitHub Pages](https://sociodigital-official.github.io/SocioDigital/)

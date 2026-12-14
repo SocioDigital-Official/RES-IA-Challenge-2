@@ -1,11 +1,11 @@
-// Serve docs/ em /RES-IA-Challenge-2/, como o GitHub Pages.
+// Serve docs/ em /SocioDigital/, como o GitHub Pages.
 // Uso: node scripts/pages/servir.mjs [porta]
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const PREFIXO = '/RES-IA-Challenge-2/';
+export const PREFIXO = '/SocioDigital/';
 const RAIZ = fileURLToPath(new URL('../../docs/', import.meta.url));
 const TIPOS = {
   '.html': 'text/html; charset=utf-8',
