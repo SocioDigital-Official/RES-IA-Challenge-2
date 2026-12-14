@@ -51,7 +51,7 @@ tentativas=${DEPLOY_SSH_TENTATIVAS:-6}
 espera=${DEPLOY_SSH_ESPERA:-30}
 for ((i = 1; ; i++)); do
     "${ssh_vm[@]}" true && break
-    ((i < tentativas)) || erro "A VM não aceitou SSH em $tentativas tentativas. Confira se ela está ligada e rode o deploy de novo."
+    ((i < tentativas)) || erro "A VM não aceitou SSH em $tentativas tentativas. Confira se ela está ligada e se a chave de deploy continua autorizada (erro do ssh acima) e rode o deploy de novo."
     aviso "SSH na VM falhou (tentativa $i de $tentativas). Nova tentativa em ${espera}s."
     sleep "$espera"
 done
